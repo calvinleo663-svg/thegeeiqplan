@@ -47,6 +47,18 @@ h2 em{font-style:normal;color:var(--violet)}
 .btns a{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px}
 .btns .p{background:var(--violet);color:#fff}
 .btns .g{border:1.5px solid var(--plum);color:var(--plum)}
+.scrub{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-bottom:12px;display:flex;flex-direction:column;gap:8px}
+.scrub .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.scrub .day{font:700 22px "Plus Jakarta Sans",sans-serif}
+.scrub .doing{font-size:15px;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--violet);height:28px;cursor:pointer}
+.m{transition:opacity .2s,transform .2s,box-shadow .2s}
+.m.dim{opacity:.45}
+.m.on{transform:translateY(-3px);box-shadow:0 10px 24px rgba(46,32,77,.12);border-color:var(--c)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.tabs button{font:500 14px Figtree,sans-serif;min-height:40px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--plum);background:transparent;color:var(--plum);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff}
+.call .line q{quotes:none}
 .sign{font-family:"Mrs Saint Delafield",cursive;font-size:60px;line-height:1;transform:rotate(-4deg)}
 </style>
 </head>
@@ -61,23 +73,27 @@ h2 em{font-style:normal;color:var(--violet)}
   <section>
     <h2>What I bring <em>on day one</em></h2>
     <div class="stats">
-      <div class="stat" style="--c:var(--violet)"><b>170</b><span>businesses contacted for my own AI product</span></div>
-      <div class="stat" style="--c:var(--pink)"><b>37</b><span>replies</span></div>
-      <div class="stat" style="--c:var(--yellow)"><b>10</b><span>paying clients in two months</span></div>
-      <div class="stat" style="--c:var(--coral)"><b>5</b><span>B2B event sponsorships sold at Trescon Global</span></div>
+      <div class="stat" style="--c:var(--violet)"><b data-n="170">170</b><span>businesses contacted for my own AI product</span></div>
+      <div class="stat" style="--c:var(--pink)"><b data-n="37">37</b><span>replies</span></div>
+      <div class="stat" style="--c:var(--yellow)"><b data-n="10">10</b><span>paying clients in two months</span></div>
+      <div class="stat" style="--c:var(--coral)"><b data-n="5">5</b><span>B2B event sponsorships sold at Trescon Global</span></div>
     </div>
   </section>
 
   <section>
     <h2>The three <em>months</em></h2>
+    <div class="scrub">
+      <div class="row"><span class="day" id="dayLbl">Day 1</span><span class="doing" id="doing"></span></div>
+      <input type="range" id="day" min="1" max="90" value="1" aria-label="Pick a day in my first 90 days">
+    </div>
     <div class="months">
-      <div class="m" style="--c:var(--violet)"><span class="dot"></span><span class="label">Days 1–30</span><b>Learn the game</b>
+      <div class="m" data-m="0" style="--c:var(--violet)"><span class="dot"></span><span class="label">Days 1–30</span><b>Learn the game</b>
         <ul><li>Virtual worlds vs paid media, in one sentence each.</li><li>Shadow AE calls and read every past win.</li><li>Map 4+ buying contacts on my first accounts.</li></ul>
         <div class="goal"><strong>Day 30:</strong> first meetings booked for AEs</div></div>
-      <div class="m" style="--c:var(--pink)"><span class="dot"></span><span class="label">Days 31–60</span><b>Build the pipeline</b>
+      <div class="m" data-m="1" style="--c:var(--pink)"><span class="dot"></span><span class="label">Days 31–60</span><b>Build the pipeline</b>
         <ul><li>Daily call blocks, backed by email and LinkedIn.</li><li>Warm paid-media leads called within four hours.</li><li>Invite target brands to the London and LA events.</li></ul>
         <div class="goal"><strong>Day 60:</strong> a steady weekly meeting count</div></div>
-      <div class="m" style="--c:var(--yellow)"><span class="dot"></span><span class="label">Days 61–90</span><b>Own the number</b>
+      <div class="m" data-m="2" style="--c:var(--yellow)"><span class="dot"></span><span class="label">Days 61–90</span><b>Own the number</b>
         <ul><li>SXSW invite push to my best accounts for March.</li><li>Prospect feedback to marketing and product every week.</li><li>Clean HubSpot notes an AE can act on.</li></ul>
         <div class="goal"><strong>Day 90:</strong> at or above meeting target</div></div>
     </div>
@@ -86,10 +102,15 @@ h2 em{font-style:normal;color:var(--violet)}
   <section>
     <h2>My first <em>call</em></h2>
     <div class="call">
-      <p class="who">To a brand marketing manager at a beauty brand</p>
-      <p class="line"><span>Open</span>"Quick one: when your team looks at gaming, how do you decide which games your audience actually plays?"</p>
-      <p class="line"><span>Dig</span>"If you ran an activation next year, how would you prove to finance it worked?"</p>
-      <p class="line"><span>Value</span>"We'll run a free brand check and show you where your audience already is. Worth 20 minutes with my colleague?"</p>
+      <div class="tabs" role="group" aria-label="Who I'm calling">
+        <button type="button" data-p="0" aria-pressed="true">Brand marketer</button>
+        <button type="button" data-p="1" aria-pressed="false">Media buyer</button>
+        <button type="button" data-p="2" aria-pressed="false">Agency</button>
+      </div>
+      <p class="who" id="who"></p>
+      <p class="line"><span>Open</span><q id="l0"></q></p>
+      <p class="line"><span>Dig</span><q id="l1"></q></p>
+      <p class="line"><span>Value</span><q id="l2"></q></p>
     </div>
   </section>
 
@@ -104,5 +125,19 @@ h2 em{font-style:normal;color:var(--violet)}
     <span class="sign">Calvin Leo</span>
   </div>
 </div>
+<script>
+const P=[
+ {w:"To a brand marketing manager at a beauty brand",l:["\u201cQuick one: when your team looks at gaming, how do you decide which games your audience actually plays?\u201d","\u201cIf you ran an activation next year, how would you prove to finance it worked?\u201d","\u201cWe\u2019ll run a free brand check and show you where your audience already is. Worth 20 minutes with my colleague?\u201d"]},
+ {w:"To a media buyer planning next year\u2019s budget",l:["\u201cIs in-game sitting in your plan yet, or still a test line?\u201d","\u201cWhat stops you moving more budget there: reach you can plan, or proof it performs?\u201d","\u201cGEEIQ lets you plan and buy in-game reach like any other channel, measured. Can I set up a call with our team?\u201d"]},
+ {w:"To a strategy lead at a creative agency",l:["\u201cWhen a client asks about Roblox or Fortnite, who on your side answers it?\u201d","\u201cHow do you pick the right game, and show the client what it delivered?\u201d","\u201cWe give agencies the data to pitch it and the report to prove it. Fancy seeing it on your next brief?\u201d"]}];
+const tabs=[...document.querySelectorAll('.tabs button')];
+function pick(i){tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));who.textContent=P[i].w;P[i].l.forEach((t,k)=>document.getElementById('l'+k).textContent=t)}
+tabs.forEach((b,i)=>b.onclick=()=>pick(i));pick(0);
+const D=[[1,"Learning virtual worlds vs paid media"],[8,"Shadowing AE calls, reading past wins"],[15,"Mapping 4+ buying contacts per account"],[22,"First live calls once my pitch is signed off"],[31,"Daily call blocks, email and LinkedIn behind them"],[38,"Calling warm paid-media leads within four hours"],[46,"Inviting target brands to London and LA events"],[54,"Reviewing reply rates and rewriting openers"],[61,"SXSW invite push to my best accounts"],[70,"Weekly prospect feedback to marketing and product"],[80,"Clean HubSpot handovers my AEs can act on"],[88,"Day 90 review: meetings booked vs target"]];
+const r=document.getElementById('day'),cards=[...document.querySelectorAll('.m')];
+function upd(){const d=+r.value,m=d<=30?0:d<=60?1:2;dayLbl.textContent='Day '+d;doing.textContent=D.filter(x=>x[0]<=d).pop()[1];cards.forEach((c,i)=>{c.classList.toggle('on',i===m);c.classList.toggle('dim',i!==m)})}
+r.oninput=upd;upd();cards.forEach((c,i)=>{c.style.cursor="pointer";c.onclick=()=>{r.value=[1,31,61][i];upd()}});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('[data-n]').forEach(e=>{const n=+e.dataset.n,t0=performance.now();e.textContent='0';(function f(t){const k=Math.min(1,(t-t0)/1100);e.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)})}
+</script>
 </body>
 </html>
